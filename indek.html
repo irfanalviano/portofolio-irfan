@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Siswa SMK Keren</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        /* custom CSS */
+        :root {
+            --bg-color: #0d0d1a;
+            --card-bg: #16213e;
+            --card-hover: #1f4068;
+            --primary-color: #6a1b9a; /* Ungu */
+            --secondary-color: #9c27b0; /* Ungu Terang */
+            --accent-color: #00bcd4; /* Cyan untuk variasi */
+            --text-main: #ffffff;
+            --text-muted: #b0b0b0;
+        }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-main); 
+            scroll-behavior: smooth; /* Efek scroll halus */
+        }
+
+        .text-white-custom {
+    color: #ffffff !important;
+}
+
+        /* Navbar Customization */
+        .navbar {
+            background-color: rgba(13, 13, 26, 0.95) !important; /* Sedikit transparan */
+            backdrop-filter: blur(5px);
+        }
+        .nav-link { color: var(--text-main) !important; font-weight: 500; }
+        .nav-link:hover { color: var(--accent-color) !important; }
+        .navbar-brand { font-weight: 700; color: var(--text-main) !important; }
+
+        /* Hero Section */
+        .hero { 
+            padding: 150px 0 100px 0; 
+            background: linear-gradient(135deg, #1a1a2e 0%, #300153 100%); 
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+        .hero-img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 50%; /* Membuat foto profil bulat */
+            border: 5px solid var(--primary-color);
+            box-shadow: 0 0 25px rgba(106, 27, 154, 0.7);
+            margin-bottom: 20px;
+        }
+
+        /* Global Section Styling */
+        section { padding: 80px 0; }
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Cards (Project & Sertifikat) */
+        .card { 
+            background: var(--card-bg); 
+            border: none; 
+            color: var(--text-main); 
+            transition: all 0.3s ease; 
+            height: 100%; /* Menyamakan tinggi card */
+            overflow: hidden; /* Penting untuk zoom efek gambar */
+        }
+        .card:hover { 
+            transform: translateY(-10px); 
+            background: var(--card-hover); 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+        
+        /* Gambar di dalam Card Project */
+        .card-img-top {
+            height: 200px;
+            object-fit: cover; /* Gambar memenuhi area tanpa distorsi */
+            transition: transform 0.3s ease;
+        }
+        .card:hover .card-img-top {
+            transform: scale(1.05); /* Efek zoom sedikit saat hover */
+        }
+
+        /* Gambar/Ikon untuk Sertifikat */
+        .cert-img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 2px solid #333;
+        }
+
+        /* Pendidikan */
+        .education-item {
+            border-left: 3px solid var(--primary-color);
+            padding-left: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Buttons */
+        .btn-primary { 
+            background-color: var(--primary-color); 
+            border: none; 
+            padding: 10px 25px;
+            font-weight: 600;
+        }
+        .btn-primary:hover { background-color: var(--secondary-color); }
+        .btn-outline-light:hover { color: #000; }
+
+        /* Kontak & Footer */
+        .contact-icon {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+        footer { 
+            padding: 30px 0; 
+            background: #05050a; 
+            text-align: center; 
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="bi bi-code-slash me-2"></i>IRFAN</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pendidikan">Sertifikat</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#project">Project</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container text-center text-md-start">
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center">
+                    <img src="Irfan.jpg" alt="Foto Profil Saya" class="hero-img img-fluid">
+                </div>
+                <div class="col-md-8">
+                    <h1 class="display-3 fw-bold">Halo, Saya <span style="color:var(--accent-color)">IRFAN</span></h1>
+                    <p class="lead text-muted">Siswa SMK Negeri [Nama Sekolah] | Jurusan Rekayasa Perangkat Lunak (RPL).</p>
+                    <p>Saya antusias belajar pengembangan web (Frontend & Backend), menyukai tantangan baru, dan siap membangun solusi digital yang kreatif.</p>
+                    <div class="mt-4">
+                        <a href="#kontak" class="btn btn-primary btn-lg me-2">Hubungi Saya</a>
+                        <a href="#project" class="btn btn-outline-light btn-lg">Lihat Project</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="tentang">
+        <div class="container">
+            <h2 class="section-title">Tentang Saya</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <p class="lead">Saya adalah developer muda yang sedang menempuh pendidikan di SMK. Fokus utama saya saat ini adalah menguasai teknologi web modern seperti HTML5, CSS3, JavaScript, dan framework seperti Bootstrap untuk menciptakan antarmuka yang responsif dan user-friendly.</p>
+                    <p>Saya disiplin, suka belajar hal baru, dan bersemangat untuk memulai karir di industri TI.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pendidikan" style="background-color: #111122;">
+        <div class="container">
+            <h2 class="section-title">Pendidikan & Sertifikat</h2>
+            <div class="row g-5">
+                <div class="col-md-6">
+                    <h3 class="mb-4"><i class="bi bi-mortarboard-fill me-2 text-primary"></i>Riwayat Pendidikan</h3>
+                    <div class="education-item">
+                        <h5>SMKS MAHAPUTRA CERDAS UTAMA</h5>
+                        <p class="text-accent fw-bold">2024 - Sekarang</p>
+                        <p>Kompetensi Keahlian: Rekayasa Perangkat Lunak (RPL). Mempelajari Pemrograman Web, Basis Data, dan Pemrograman Berorientasi Objek.</p>
+                    </div>
+                    <div class="education-item">
+                        <h5>SMP BINA MULYA PAMEUNGPEUK</h5>
+                        <p class="text-accent fw-bold">2021 - 2024</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <h3 class="mb-4"><i class="bi bi-award-fill me-2 text-primary"></i>Sertifikat</h3>
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6">
+                            <div class="card p-3">
+                                <img src="Nextskill.jpeg" alt="Sertifikat Kompetensi" class="cert-img img-fluid">
+                                <h6 class="mb-1">NETSKIL</h6>
+                                <p class="text-accent fw-bold">2025</p>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="card p-3">
+                                <img src="Agate.jpeg" alt="Sertifikat Kursus" class="cert-img img-fluid">
+                                <h6 class="mb-1">AGATE </h6>
+                                <p class="text-accent fw-bold">2025</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="project">
+        <div class="container">
+            <h2 class="section-title">Project Terbaru</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="website sekolah.png" class="card-img-top" alt="Screenshot Project 1">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Desain Website Sekolah</h5>
+                            <p class="card-text small">Membuat desain website sekolah</p>
+                            <div class="mt-auto">
+                                <span class="badge bg-secondary mb-3">FIGMA</span>
+                                <span class="badge bg-secondary mb-3">UI-UX</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="Aplikasi mewarnai.jpeg" class="card-img-top" alt="Screenshot Project 2">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title"k>plikasi Mewarnai</h5>
+                            <p class="card-text small">Membuat aplikasi mewarnai menggunakan mit app</p>
+                            <div class="mt-auto">
+                                <span class="badge bg-secondary mb-3">Mit app</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="Game 2D.jpeg" class="card-img-top" alt="Screenshot Project 3">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Game 2D</h5>
+                            <p class="card-text small">Membuat game menggunakan Unity</p>
+                            <div class="mt-auto">
+                                <span class="badge bg-secondary mb-3">Unity</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="bg-dark text-white">
+        <div class="container">
+            <h2 class="section-title">Mari Terhubung</h2>
+            <div class="row g-4 text-center justify-content-center">
+                <div class="col-md-3">
+                    <div class="card p-4 h-100">
+                        <i class="bi bi-envelope-fill contact-icon"></i>
+                        <h5>Email</h5>
+                        <p class="text small">irfan240308@gmail.com</p>
+                        <a href="mailto:irfan240308@gmail.com" class="btn btn-sm btn-primary mt-auto">Kirim Pesan</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-4 h-100">
+                        <i class="bi bi-whatsapp contact-icon"></i>
+                        <h5>Whatshapp</h5>
+                        <p class="text small"> +62 858-4603-4071</p>
+                        <a href="https://wa.me/6285846034071" target="_blank" class="btn btn-sm btn-primary mt-auto">Kirim pesan</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-4 h-100">
+                        <i class="bi bi-github contact-icon"></i>
+                        <h5>Github</h5>
+                        <p class="text small">irfanalviano</p>
+                        <a href="https://github.com/irfanalviano" target="_blank" class="btn btn-sm btn-primary mt-auto">Repository</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="mb-0">&copy; 2026 IRFAN. Dibuat dengan ikhlas untuk masa depan.</p>
+            <p class="small text ">Siswa RPL SMKS MAHAPUTRA CERDAS UTAMA</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
